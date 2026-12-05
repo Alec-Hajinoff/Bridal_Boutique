@@ -20,15 +20,6 @@ function NavigationBar({ isAuthenticated }) {
         Home
       </Link>
 
-      <Link
-        to="/AboutUs"
-        className={`nav-bar-link ${
-          location.pathname.toLowerCase() === "/aboutus" ? "active" : ""
-        }`}
-      >
-        About Us
-      </Link>
-
       {isAuthenticated && (
         <Link
           to={targetDashboardPath}
