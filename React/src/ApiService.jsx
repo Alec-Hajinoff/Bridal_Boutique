@@ -248,3 +248,34 @@ export const adminAddProducts = async (product) => {
 
   return data;
 };
+
+// mainComponent() fetches products from the database for the storefront view.
+
+export const mainComponent = async () => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/Bridal_Boutique/PHP/main_component.php`,
+      {
+        method: "GET",
+        credentials: "include",
+      },
+    );
+
+    const data = await response.json();
+
+    if (
+      !response.ok ||
+      data.success !== true ||
+      !Array.isArray(data.products)
+    ) {
+      throw new Error(data.message || "Products could not be loaded.");
+    }
+
+    return data.products;
+  } catch (error) {
+    console.error("Error fetching products:", error);
+    throw new Error(
+      error.message || "An error occurred while loading products.",
+    );
+  }
+};
