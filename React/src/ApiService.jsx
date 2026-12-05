@@ -225,11 +225,7 @@ export const adminExists = async () => {
 export const adminAddProducts = async (product) => {
   const body = new FormData();
   body.append("name", product.name.trim());
-  body.append("description", product.description.trim());
-  body.append("ingredients", product.ingredients.trim());
   body.append("price", product.price);
-  body.append("category", product.category);
-  body.append("dietaryTags", JSON.stringify(product.dietaryTags));
 
   if (product.image) {
     body.append("image", product.image);

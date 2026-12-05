@@ -2,34 +2,13 @@ import React, { useEffect, useState } from "react";
 import { adminAddProducts } from "./ApiService";
 import "./AdminAddProducts.css";
 
-const CATEGORIES = [
-  "Hot drinks",
-  "Cold drinks",
-  "Breakfast & brunch",
-  "Lunch & sandwiches",
-  "Pastries & baked goods",
-  "Cakes & desserts",
-];
-
-const DIETARY_TAGS = [
-  "Vegan",
-  "Vegetarian",
-  "Gluten-Free",
-  "Dairy-Free",
-  "Nut-Free",
-];
-
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 const ACCEPTED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
 function AdminAddProducts({ onProductAdded }) {
   const [form, setForm] = useState({
     name: "",
-    description: "",
-    ingredients: "",
     price: "",
-    category: "",
-    dietaryTags: [],
     image: null,
   });
   const [imagePreview, setImagePreview] = useState("");
@@ -83,24 +62,9 @@ function AdminAddProducts({ onProductAdded }) {
     setForm((current) => ({ ...current, image }));
   };
 
-  const updateDietaryTag = (event) => {
-    const { checked, value } = event.target;
-    setForm((current) => ({
-      ...current,
-      dietaryTags: checked
-        ? [...current.dietaryTags, value]
-        : current.dietaryTags.filter((tag) => tag !== value),
-    }));
-  };
-
   const handleSubmit = async (event) => {
     event.preventDefault();
     setStatus({ type: "", message: "" });
-
-    if (!form.category) {
-      setStatus({ type: "error", message: "Please select a category." });
-      return;
-    }
 
     if (form.image && form.image.size > MAX_IMAGE_BYTES) {
       setStatus({
@@ -123,11 +87,7 @@ function AdminAddProducts({ onProductAdded }) {
 
       setForm({
         name: "",
-        description: "",
-        ingredients: "",
         price: "",
-        category: "",
-        dietaryTags: [],
         image: null,
       });
       event.target.reset();
@@ -147,7 +107,7 @@ function AdminAddProducts({ onProductAdded }) {
       className="admin-add-products"
       aria-labelledby="add-product-heading"
     >
-      <h2>Add a product to your shop</h2>
+      <h2 id="add-product-heading">Add a product to your shop</h2>
 
       <form onSubmit={handleSubmit} encType="multipart/form-data">
         <div className="admin-add-products__field">
@@ -160,28 +120,6 @@ function AdminAddProducts({ onProductAdded }) {
             value={form.name}
             onChange={updateField}
             required
-          />
-        </div>
-
-        <div className="admin-add-products__field">
-          <label htmlFor="product-description">Description</label>
-          <textarea
-            id="product-description"
-            name="description"
-            rows="3"
-            value={form.description}
-            onChange={updateField}
-          />
-        </div>
-
-        <div className="admin-add-products__field">
-          <label htmlFor="product-ingredients">Ingredients</label>
-          <textarea
-            id="product-ingredients"
-            name="ingredients"
-            rows="3"
-            value={form.ingredients}
-            onChange={updateField}
           />
         </div>
 
@@ -200,47 +138,6 @@ function AdminAddProducts({ onProductAdded }) {
           />
         </div>
 
-        <fieldset className="admin-add-products__fieldset">
-          <legend>
-            Category <span>(choose one)</span>
-          </legend>
-          <div className="admin-add-products__options">
-            {CATEGORIES.map((category) => (
-              <label className="admin-add-products__option" key={category}>
-                <input
-                  type="radio"
-                  name="category"
-                  value={category}
-                  checked={form.category === category}
-                  onChange={updateField}
-                  required
-                />
-                {category}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset className="admin-add-products__fieldset">
-          <legend>
-            Dietary tags <span>(choose any that apply)</span>
-          </legend>
-          <div className="admin-add-products__options">
-            {DIETARY_TAGS.map((tag) => (
-              <label className="admin-add-products__option" key={tag}>
-                <input
-                  type="checkbox"
-                  name="dietaryTags"
-                  value={tag}
-                  checked={form.dietaryTags.includes(tag)}
-                  onChange={updateDietaryTag}
-                />
-                {tag}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
         <div className="admin-add-products__field">
           <label htmlFor="product-image">Product image</label>
           <input
@@ -251,13 +148,8 @@ function AdminAddProducts({ onProductAdded }) {
             onChange={updateImage}
           />
           <p className="product-image-guidelines">
-            {" "}
-            <strong>Product image guidelines:</strong> Square image (1:1 ratio)
-            *** Recommended size: 1000 x 1000 pixels *** Product centred and
-            occupying approximately 80 - 90% of the image *** Leave a small
-            margin around the product *** Use a white or very light background
-            where possible *** Supported formats: JPG, PNG or WebP *** Maximum
-            file size: 2 MB
+            <strong>Product image guidelines:</strong> Supported formats: JPG,
+            PNG or WebP *** Maximum file size: 2 MB
           </p>
           {imagePreview && (
             <img

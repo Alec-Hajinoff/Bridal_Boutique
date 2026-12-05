@@ -57,28 +57,8 @@ if ($dbHost === '' || $dbName === '' || $dbUser === '') {
     exit;
 }
 
-$name        = trim($_POST['name'] ?? '');
-$description = trim($_POST['description'] ?? '');
-$ingredients = trim($_POST['ingredients'] ?? '');
-$price       = trim($_POST['price'] ?? '');
-$category    = trim($_POST['category'] ?? '');
-
-$allowedCategories = [
-    'Hot drinks',
-    'Cold drinks',
-    'Breakfast & brunch',
-    'Lunch & sandwiches',
-    'Pastries & baked goods',
-    'Cakes & desserts',
-];
-
-$allowedDietaryTags = [
-    'Vegan',
-    'Vegetarian',
-    'Gluten-Free',
-    'Dairy-Free',
-    'Nut-Free',
-];
+$name  = trim($_POST['name'] ?? '');
+$price = trim($_POST['price'] ?? '');
 
 if ($name === '' || mb_strlen($name) > 255) {
     http_response_code(400);
@@ -86,32 +66,10 @@ if ($name === '' || mb_strlen($name) > 255) {
     exit;
 }
 
-if (! in_array($category, $allowedCategories, true)) {
-    http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Choose a valid category.']);
-    exit;
-}
-
 if (! is_numeric($price) || (float) $price <= 0 || (float) $price > 99999999.99) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => 'Enter a valid positive price.']);
     exit;
-}
-
-$tags = json_decode($_POST['dietaryTags'] ?? '[]', true);
-if (! is_array($tags)) {
-    http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Dietary tags are invalid.']);
-    exit;
-}
-$tags = array_values(array_unique($tags));
-
-foreach ($tags as $tag) {
-    if (! is_string($tag) || ! in_array($tag, $allowedDietaryTags, true)) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'message' => 'A dietary tag is invalid.']);
-        exit;
-    }
 }
 
 $imagePath       = null;
@@ -180,44 +138,17 @@ try {
         ]
     );
 
-    $pdo->beginTransaction();
-
     $productStatement = $pdo->prepare(
-        'INSERT INTO products (name, description, ingredients, price, category, image_path, created_at, updated_at)
-         VALUES (:name, :description, :ingredients, :price, :category, :image_path, NOW(), NOW())'
+        'INSERT INTO products (name, price, image_path, created_at, updated_at)
+         VALUES (:name, :price, :image_path, NOW(), NOW())'
     );
     $productStatement->execute([
-        ':name'        => $name,
-        ':description' => $description === '' ? null : $description,
-        ':ingredients' => $ingredients === '' ? null : $ingredients,
-        ':price'       => number_format((float) $price, 2, '.', ''),
-        ':category'    => $category,
-        ':image_path'  => $imagePath,
+        ':name'       => $name,
+        ':price'      => number_format((float) $price, 2, '.', ''),
+        ':image_path' => $imagePath,
     ]);
 
     $productId = (int) $pdo->lastInsertId();
-
-    $tagStatement = $pdo->prepare(
-        'INSERT INTO dietary_tags (name, created_at, updated_at)
-         VALUES (:name, NOW(), NOW())
-         ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)'
-    );
-    $linkStatement = $pdo->prepare(
-        'INSERT INTO product_dietary_tags (product_id, dietary_tag_id, created_at)
-         VALUES (:product_id, :dietary_tag_id, NOW())'
-    );
-
-    foreach ($tags as $tagName) {
-        $tagStatement->execute([':name' => $tagName]);
-        $tagId = (int) $pdo->lastInsertId();
-
-        $linkStatement->execute([
-            ':product_id'     => $productId,
-            ':dietary_tag_id' => $tagId,
-        ]);
-    }
-
-    $pdo->commit();
 
     echo json_encode([
         'success'    => true,
@@ -226,10 +157,6 @@ try {
         'image_path' => $imagePath,
     ]);
 } catch (Throwable $error) {
-    if ($pdo instanceof PDO && $pdo->inTransaction()) {
-        $pdo->rollBack();
-    }
-
     if ($savedImage !== null && is_file($savedImage)) {
         @unlink($savedImage);
     }
