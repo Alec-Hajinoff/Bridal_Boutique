@@ -13,9 +13,6 @@ function HeroSection() {
               </h1>
 
               <div className="hero-actions">
-                <Link className="hero-menu-button" to="/Menu">
-                  View Our Menu
-                </Link>
                 <a className="hero-find-us-button" href="#cafe-map">
                   Find us
                 </a>

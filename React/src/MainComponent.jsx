@@ -1,6 +1,6 @@
 import React from "react";
 import HeroSection from "./HeroSection";
-import FeaturedProducts from "./FeaturedProducts";
+
 import CafeImages from "./CafeImages";
 import TestimonialCarousel from "./TestimonialCarousel";
 import Map from "./Map";
@@ -13,9 +13,7 @@ function MainComponent() {
       <div>
         <HeroSection />
       </div>
-      <div className="container">
-        <FeaturedProducts />
-      </div>
+
       <div className="container">
         <CafeImages />
       </div>
