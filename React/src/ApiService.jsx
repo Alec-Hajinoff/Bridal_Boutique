@@ -3,7 +3,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 export const registerUser = async (formData) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/form_capture.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/form_capture.php`,
       {
         method: "POST",
         headers: {
@@ -25,7 +25,7 @@ export const registerUser = async (formData) => {
 export const loginUser = async (formData) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/login_capture.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/login_capture.php`,
       {
         method: "POST",
         headers: {
@@ -47,7 +47,7 @@ export const loginUser = async (formData) => {
 export const logoutUser = async () => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/logout_component.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/logout_component.php`,
       {
         method: "POST",
         credentials: "include",
@@ -68,7 +68,7 @@ export const logoutUser = async () => {
 export const verifyEmail = async (token) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/verify_email.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/verify_email.php`,
       {
         method: "POST",
         headers: {
@@ -92,7 +92,7 @@ export const verifyEmail = async (token) => {
 export const passwordResetLink = async (email) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/password_reset_link.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/password_reset_link.php`,
       {
         method: "POST",
         headers: {
@@ -117,7 +117,7 @@ export const passwordResetLink = async (email) => {
 export const passwordResetToken = async (token) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/password_reset_token.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/password_reset_token.php`,
       {
         method: "POST",
         headers: {
@@ -144,7 +144,7 @@ export const passwordResetToken = async (token) => {
 export const updatePassword = async (token, newPassword) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/update_password.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/update_password.php`,
       {
         method: "POST",
         headers: {
@@ -174,7 +174,7 @@ export const updatePassword = async (token, newPassword) => {
 export const checkSession = async () => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/check_session.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/check_session.php`,
       {
         method: "GET",
         credentials: "include",
@@ -194,7 +194,7 @@ export const checkSession = async () => {
 export const testimonialCarousel = async () => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/testimonial_carousel.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/testimonial_carousel.php`,
       {
         method: "GET",
       },
@@ -220,7 +220,7 @@ export const testimonialCarousel = async () => {
 export const adminExists = async () => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/admin_exists.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/admin_exists.php`,
       {
         method: "GET",
         credentials: "include",
@@ -262,7 +262,7 @@ export const adminAddProducts = async (product) => {
   }
 
   const response = await fetch(
-    `${API_BASE_URL}/Ellas_Cafe/PHP/admin_add_products.php`,
+    `${API_BASE_URL}/Bridal_Boutique/PHP/admin_add_products.php`,
     {
       method: "POST",
       credentials: "include",
@@ -283,7 +283,7 @@ export const adminAddProducts = async (product) => {
 
 export const adminProductManagerGet = async () => {
   const response = await fetch(
-    `${API_BASE_URL}/Ellas_Cafe/PHP/admin_product_manager_get.php`,
+    `${API_BASE_URL}/Bridal_Boutique/PHP/admin_product_manager_get.php`,
     {
       method: "GET",
       credentials: "include",
@@ -303,7 +303,7 @@ export const adminProductManagerGet = async () => {
 
 export const adminProductManagerPost = async (productId) => {
   const response = await fetch(
-    `${API_BASE_URL}/Ellas_Cafe/PHP/admin_product_manager_post.php`,
+    `${API_BASE_URL}/Bridal_Boutique/PHP/admin_product_manager_post.php`,
     {
       method: "POST",
       headers: {
@@ -328,7 +328,7 @@ export const adminProductManagerPost = async (productId) => {
 export const menuGet = async () => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/Ellas_Cafe/PHP/menu_get.php`,
+      `${API_BASE_URL}/Bridal_Boutique/PHP/menu_get.php`,
       { method: "GET" },
     );
 
