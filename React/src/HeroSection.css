@@ -1,0 +1,110 @@
+.hero-section-wrapper {
+  background: url("./Images/Hero.webp") no-repeat center center;
+  background-size: cover;
+  height: 500px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  margin-bottom: var(--spacing-xl, 2rem);
+}
+
+.hero-content {
+  max-width: 500px;
+}
+
+.hero-heading {
+  font-size: 3.9rem;
+  color: var(--color-text-main);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  margin-bottom: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.hero-find-us-button,
+.hero-menu-button {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-md, 6px);
+  font-weight: var(--font-weight-bold, 700);
+  text-decoration: none;
+  background-color: var(--color-primary);
+  color: var(--color-surface-bg);
+}
+
+.hero-find-us-button:hover,
+.hero-find-us-button:focus-visible,
+.hero-menu-button:hover,
+.hero-menu-button:focus-visible {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .hero-content {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(244, 237, 226, 0.65) 0%,
+      rgba(244, 237, 226, 0.35) 50%,
+      rgba(244, 237, 226, 0) 80%
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 2rem;
+    border-radius: 0;
+    max-width: 550px;
+  }
+
+  .hero-heading {
+    font-size: 2.75rem;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hero-content {
+    max-width: 650px;
+  }
+
+  .hero-heading {
+    font-size: 2.75rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-section-wrapper {
+    background: url("./Images/Hero_mobile.webp") no-repeat center center;
+    background-size: cover;
+    align-items: flex-end;
+  }
+
+  .hero-section-wrapper > .container,
+  .hero-section-wrapper > .container > .row,
+  .hero-col,
+  .hero-content {
+    height: 100%;
+    position: static;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .hero-heading {
+    display: none;
+  }
+
+  .hero-actions {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    justify-content: center;
+    width: calc(100% - 2rem);
+    margin-top: 0;
+  }
+}

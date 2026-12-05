@@ -1,0 +1,123 @@
+.featured-products {
+  margin-block: 3rem;
+}
+
+.featured-products-heading {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.featured-products-heading h2 {
+  margin-bottom: 0.5rem;
+}
+
+.featured-products-heading p {
+  margin: 0;
+}
+
+@media (max-width: 767.98px) {
+  .featured-products-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .featured-products-item {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: start;
+  }
+}
+
+.featured-product-card {
+  overflow: hidden;
+  border: 1px solid #e3ddd7;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.featured-product-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.featured-product-image-placeholder {
+  background: #f1ece7;
+}
+
+.featured-product-details {
+  padding: 1rem;
+}
+
+.featured-product-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.featured-product-title-row h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.featured-product-price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.featured-product-details p {
+  margin: 0.75rem 0 0;
+}
+
+.featured-products-message {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.featured-products-error {
+  color: #a12222;
+}
+
+.featured-product-category {
+  margin: 0.5rem 0 0;
+  color: #555;
+  text-transform: capitalize;
+}
+
+.featured-product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featured-product-tags li {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.featured-products-menu-button {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-md, 6px);
+  font-weight: var(--font-weight-bold, 700);
+  text-decoration: none;
+  background-color: var(--color-primary);
+  color: var(--color-surface-bg);
+}
+
+.featured-products-menu-button:hover,
+.featured-products-menu-button:focus-visible {
+  text-decoration: underline;
+}

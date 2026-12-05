@@ -1,0 +1,67 @@
+.admin-product-manager {
+  margin-top: 3.5rem;
+}
+
+.admin-product-manager__table-wrap {
+  overflow-x: auto;
+}
+
+.admin-product-manager__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-product-manager__table th,
+.admin-product-manager__table td {
+  padding: 0.75rem;
+  border: 2.5px solid #ffffff;
+  text-align: left;
+  vertical-align: top;
+}
+
+.admin-product-manager__table th {
+  background: #f8f9fa;
+}
+
+.admin-product-manager__delete {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--color-primary);
+  color: var(--color-surface-bg);
+  font: inherit;
+  font-weight: var(--font-weight-bold, 700);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.admin-product-manager__delete:hover,
+.admin-product-manager__delete:focus-visible {
+  background-color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.admin-product-manager__delete:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  text-decoration: none;
+}
+
+.admin-product-manager__notice {
+  margin: 0.75rem 0;
+}
+
+.admin-product-manager__notice--error {
+  color: #b02a37;
+}
+
+.admin-product-manager__notice--success {
+  color: #146c43;
+}
+
+.product-manager-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}

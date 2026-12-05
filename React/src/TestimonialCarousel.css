@@ -1,0 +1,129 @@
+.testimonial-section {
+  background-color: var(--color-surface-bg);
+}
+
+.testimonial-section-title {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-main);
+  margin-bottom: 0.5rem;
+}
+
+.testimonial-carousel-container {
+  padding: 1rem 0 3rem;
+}
+
+.testimonial-card {
+  box-sizing: border-box;
+  height: 25rem;
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.testimonial-stars {
+  display: flex;
+  justify-content: center;
+}
+
+.testimonial-copy {
+  width: 100%;
+  max-width: 650px;
+  height: calc(var(--line-height-base) * 4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  width: 100%;
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  color: var(--color-text-main);
+  line-height: var(--line-height-base);
+}
+
+.testimonial-author-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.testimonial-author-name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-main);
+  margin: 0;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 6%;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: var(--color-complementary);
+  border-radius: 50%;
+  padding: 1.25rem;
+  background-size: 45%, 45%;
+}
+
+.testimonial-business-rating {
+  color: var(--color-text-main);
+  margin: 0;
+}
+
+.testimonial-status {
+  color: var(--color-text-main);
+  text-align: center;
+  padding: 1rem;
+}
+
+.testimonial-error {
+  color: #a32626;
+}
+
+.testimonial-author-photo {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+}
+
+.testimonial-review-date,
+.testimonial-attribution {
+  color: var(--color-text-main);
+  font-size: var(--font-size-sm);
+}
+
+.testimonial-review-link {
+  color: var(--color-text-main);
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 576px) {
+  .testimonial-card {
+    height: 30rem;
+    padding: 2rem 1rem;
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 12%;
+  }
+}
