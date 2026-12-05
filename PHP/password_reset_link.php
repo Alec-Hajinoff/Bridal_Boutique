@@ -56,8 +56,6 @@ if (
 
 $allowed_origins = [
     'http://localhost:5173',
-    'https://ellasbakery.uk',
-    'https://www.ellasbakery.uk',
 ];
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? null;
