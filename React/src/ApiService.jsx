@@ -189,32 +189,6 @@ export const checkSession = async () => {
   }
 };
 
-// testimonialCarousel() retrieves Google reviews for display in the testimonial carousel on the homepage.
-
-export const testimonialCarousel = async () => {
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/Bridal_Boutique/PHP/testimonial_carousel.php`,
-      {
-        method: "GET",
-      },
-    );
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error(data.message || "Failed to load Google reviews.");
-    }
-
-    return data;
-  } catch (error) {
-    console.error("Error fetching Google reviews:", error);
-    throw new Error(
-      error.message || "An error occurred while loading reviews.",
-    );
-  }
-};
-
 // adminExists() checks if admin users exist in the database. It returns true if any users have is_deleted = 0, and false if no such users exist.
 
 export const adminExists = async () => {
