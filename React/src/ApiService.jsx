@@ -279,3 +279,28 @@ export const mainComponent = async () => {
     );
   }
 };
+
+// fashnApi() submits a user photo and product ID to PHP for FASHN virtual try-on.
+
+export const fashnApi = async (productId, userImageFile) => {
+  const body = new FormData();
+  body.append("product_id", productId);
+  body.append("image", userImageFile);
+
+  const response = await fetch(
+    `${API_BASE_URL}/Bridal_Boutique/PHP/fashn_api.php`,
+    {
+      method: "POST",
+      credentials: "include",
+      body,
+    },
+  );
+
+  const data = await response.json();
+
+  if (!response.ok || data.success !== true) {
+    throw new Error(data.message || "Could not generate try-on preview.");
+  }
+
+  return data;
+};
