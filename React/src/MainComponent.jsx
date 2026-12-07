@@ -99,7 +99,7 @@ function MainComponent() {
       return;
     }
 
-    const prevUrl = tryOnState[productId]?.previewUrl;
+    const prevUrl = tryOnState[productId]?.previewUrl; // Invalidates old URL when a new file is selected to prevent memory leaks.
     if (prevUrl) {
       URL.revokeObjectURL(prevUrl);
     }
