@@ -114,7 +114,7 @@ function MainComponent() {
 
   const handleGeneratePreview = async (productId) => {
     const current = tryOnState[productId];
-    if (!current?.file) {
+    if (!current?.file) { // If the user hasn't uploaded a full body image, we show an error message and return early.
       updateProductTryOn(productId, {
         error: "Please upload your full body image first.",
       });
