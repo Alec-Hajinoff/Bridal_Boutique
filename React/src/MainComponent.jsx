@@ -6,7 +6,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 const ACCEPTED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
-function getImageUrl(imagePath) {
+function getImageUrl(imagePath) { // Builds an image path to be used in JSX
   if (!imagePath) {
     return "";
   }
@@ -157,13 +157,13 @@ function MainComponent() {
         {!isLoading && !error && products.length > 0 && (
           <div className="row g-4">
             {products.map((product) => {
-              const imageUrl = getImageUrl(product.image_path);
+              const imageUrl = getImageUrl(product.image_path); // Image path being used that we built at the top of the file.
               const numericPrice = Number(product.price);
               const formattedPrice = Number.isFinite(numericPrice)
                 ? numericPrice.toFixed(2)
                 : product.price;
               const itemTryOn = tryOnState[product.id] || {};
-              const resultUrl = getImageUrl(itemTryOn.resultImagePath);
+              const resultUrl = getImageUrl(itemTryOn.resultImagePath); // Image path for the try-on result
 
               return (
                 <div className="col-12 col-sm-6 col-lg-4" key={product.id}>
