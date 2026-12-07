@@ -6,7 +6,8 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 const ACCEPTED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
-function getImageUrl(imagePath) { // Builds an image path to be used in JSX
+function getImageUrl(imagePath) {
+  // Builds an image path to be used in JSX
   if (!imagePath) {
     return "";
   }
@@ -22,7 +23,7 @@ function MainComponent() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [tryOnState, setTryOnState] = useState({});
-  const fileInputRefs = useRef({});
+  const fileInputRefs = useRef({}); // Reference DOM nodes and is used to trigger the file input click event.
 
   useEffect(() => {
     let isMounted = true;
@@ -70,6 +71,7 @@ function MainComponent() {
   };
 
   const handleUploadClick = (productId) => {
+    // When a user clicks 'Upload your full body image' button, it triggers the file input click event.
     fileInputRefs.current[productId]?.click();
   };
 
