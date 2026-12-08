@@ -114,7 +114,7 @@ if (! move_uploaded_file($image['tmp_name'], $savedUserImage)) {
 
 $userImagePath = 'Uploads/Product_Images/' . $userFilename;
 
-function fileToDataUri(string $fullPath, string $mime): string // converts a local image file on your server into a Base64 data URI string so PHP can send that image inside a JSON request body to the FASHN AI.
+function fileToDataUri(string $fullPath, string $mime): string // Converts a local image file into a Base64 data URI string so PHP can send that image inside a JSON request body to the FASHN AI.
 {
     $bytes = file_get_contents($fullPath);
     if ($bytes === false) {
