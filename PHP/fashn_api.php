@@ -215,7 +215,7 @@ try {
     ];
 
     $runResponse  = fashnRequest('POST', 'https://api.fashn.ai/v1/run', $fashnKey, $runPayload);
-    $predictionId = $runResponse['id'] ?? null;
+    $predictionId = $runResponse['id'] ?? null; // Reads FASHN's job identifier from $runResponse['id'] so PHP can poll /v1/status/{id} and save fashn_prediction_id in MySQL, or sets $predictionId to null if 'id' is missing or null in the response.
 
     if (! $predictionId) {
         throw new RuntimeException('Missing prediction id from /v1/run response.');
