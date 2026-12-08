@@ -221,7 +221,7 @@ try {
         throw new RuntimeException('Missing prediction id from /v1/run response.');
     }
 
-    $initialStatus = $runResponse['status'] ?? 'starting';
+    $initialStatus = $runResponse['status'] ?? 'starting'; // If $runResponse['status'] exists and is not null, PHP uses its value; if 'status' is missing from $runResponse or its value is null, PHP falls back to 'starting'.
     $updateJob     = $pdo->prepare(
         'UPDATE try_on
          SET fashn_prediction_id = :pred_id, status = :status, updated_at = NOW()
