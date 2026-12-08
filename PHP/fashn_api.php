@@ -222,9 +222,9 @@ try {
     }
 
     $initialStatus = $runResponse['status'] ?? 'starting'; // If $runResponse['status'] exists and is not null, PHP uses its value; if 'status' is missing from $runResponse or its value is null, PHP falls back to 'starting'.
-    $updateJob     = $pdo->prepare(
+    $updateJob     = $pdo->prepare( // Updates the try_on row with the fashn_prediction_id and initial status returned from FASHN's /v1/run endpoint.
         'UPDATE try_on
-         SET fashn_prediction_id = :pred_id, status = :status, updated_at = NOW()
+         SET fashn_prediction_id = :pred_id, status = :status, updated_at = NOW() 
          WHERE id = :id'
     );
     $updateJob->execute([
