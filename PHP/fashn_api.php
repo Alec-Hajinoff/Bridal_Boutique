@@ -195,7 +195,7 @@ try {
 
     $prodMime = $finfo->file($productDiskPath) ?: 'image/jpeg'; // Determines the MIME type (such as image/jpeg or image/png) of the wedding gown image file.
 
-    $insertStmt = $pdo->prepare(
+    $insertStmt = $pdo->prepare( // Inserts a user's image and the product ID into the try_on table, along with a status of "starting" and timestamps for creation and update.
         'INSERT INTO try_on (product_id, user_image_path, status, created_at, updated_at)
          VALUES (:product_id, :user_image_path, :status, NOW(), NOW())'
     );
@@ -204,7 +204,7 @@ try {
         ':user_image_path' => $userImagePath,
         ':status'          => 'starting',
     ]);
-    $tryOnId = (int) $pdo->lastInsertId();
+    $tryOnId = (int) $pdo->lastInsertId(); // Grabs the newly created row's auto-incremented primary key (id) so later UPDATE statements know which specific row to update with fashn_prediction_id, intermediate status values, and finally output_image_path.
 
     $runPayload = [
         'model_name' => 'tryon-v1.6',
