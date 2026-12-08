@@ -193,7 +193,7 @@ try {
         exit;
     }
 
-    $prodMime = $finfo->file($productDiskPath) ?: 'image/jpeg';
+    $prodMime = $finfo->file($productDiskPath) ?: 'image/jpeg'; // Determines the MIME type (such as image/jpeg or image/png) of the wedding gown image file.
 
     $insertStmt = $pdo->prepare(
         'INSERT INTO try_on (product_id, user_image_path, status, created_at, updated_at)
