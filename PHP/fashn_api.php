@@ -114,7 +114,7 @@ if (! move_uploaded_file($image['tmp_name'], $savedUserImage)) {
 
 $userImagePath = 'Uploads/Product_Images/' . $userFilename;
 
-function fileToDataUri(string $fullPath, string $mime): string // Converts a local image file into a Base64 data URI string so PHP can send that image inside a JSON request body to the FASHN AI.
+function fileToDataUri(string $fullPath, string $mime): string// Converts a local image file into a Base64 data URI string so PHP can send that image inside a JSON request body to the FASHN AI.
 {
     $bytes = file_get_contents($fullPath);
     if ($bytes === false) {
@@ -123,7 +123,7 @@ function fileToDataUri(string $fullPath, string $mime): string // Converts a loc
     return 'data:' . $mime . ';base64,' . base64_encode($bytes);
 }
 
-function fashnRequest(string $method, string $url, string $apiKey, ?array $payload = null): array
+function fashnRequest(string $method, string $url, string $apiKey, ?array $payload = null): array// Single reusable HTTP client helper PHP uses to talk to FASHN AI's REST API. ?array means that the $payload parameter can be either an array or null. This function sends a request to the FASHN API and returns the decoded JSON response as an associative array. : array means must return an array.
 {
     $ch      = curl_init($url);
     $headers = [
