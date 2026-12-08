@@ -176,7 +176,7 @@ try {
         ]
     );
 
-    $prodStmt = $pdo->prepare('SELECT id, image_path FROM products WHERE id = :id LIMIT 1');
+    $prodStmt = $pdo->prepare('SELECT id, image_path FROM products WHERE id = :id LIMIT 1'); // Looks up the requested wedding gown in the products table using the product_id submitted from the React frontend.
     $prodStmt->execute([':id' => $productId]);
     $product = $prodStmt->fetch();
 
