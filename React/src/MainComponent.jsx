@@ -114,7 +114,8 @@ function MainComponent() {
 
   const handleGeneratePreview = async (productId) => {
     const current = tryOnState[productId];
-    if (!current?.file) { // If the user hasn't uploaded a full body image, we show an error message and return early.
+    if (!current?.file) {
+      // If the user hasn't uploaded a full body image, we show an error message and return early.
       updateProductTryOn(productId, {
         error: "Please upload your full body image first.",
       });
@@ -157,7 +158,7 @@ function MainComponent() {
         )}
 
         {!isLoading && !error && products.length > 0 && (
-          <div className="row g-4">
+          <div className="boutique-grid">
             {products.map((product) => {
               const imageUrl = getImageUrl(product.image_path); // Image path being used that we built at the top of the file.
               const numericPrice = Number(product.price);
@@ -168,8 +169,8 @@ function MainComponent() {
               const resultUrl = getImageUrl(itemTryOn.resultImagePath); // Image path for the try-on result
 
               return (
-                <div className="col-12 col-sm-6 col-lg-4" key={product.id}>
-                  <article className="card h-100">
+                <React.Fragment key={product.id}>
+                  <article className="card boutique-card">
                     {imageUrl && (
                       <img
                         src={imageUrl}
@@ -222,12 +223,6 @@ function MainComponent() {
                           </p>
                         )}
 
-                        {itemTryOn.isGenerating && (
-                          <p className="small mt-2 mb-0" role="status">
-                            Generating a preview, please wait...
-                          </p>
-                        )}
-
                         {itemTryOn.error && (
                           <p
                             className="small text-danger mt-2 mb-0"
@@ -236,20 +231,49 @@ function MainComponent() {
                             {itemTryOn.error}
                           </p>
                         )}
-
-                        {resultUrl && (
-                          <div className="mt-3">
-                            <img
-                              src={resultUrl}
-                              alt={`Try-on preview for ${product.name}`}
-                              className="img-fluid rounded"
-                            />
-                          </div>
-                        )}
                       </div>
                     </div>
                   </article>
-                </div>
+
+                  <aside
+                    className="card boutique-card boutique-card--preview"
+                    aria-label={`Virtual try-on preview for ${product.name}`}
+                  >
+                    {resultUrl ? (
+                      <img
+                        src={resultUrl}
+                        alt={`Try-on preview for ${product.name}`}
+                        className="card-img-top main-component__image"
+                      />
+                    ) : (
+                      <div className="boutique-preview__placeholder">
+                        {itemTryOn.isGenerating ? (
+                          <p className="small mb-0" role="status">
+                            Generating your try-on preview, please wait…
+                          </p>
+                        ) : (
+                          <p className="small mb-0">
+                            Your virtual try-on for{" "}
+                            <strong>{product.name}</strong> will appear here.
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="card-body d-flex flex-column justify-content-between">
+                      <div>
+                        <h3 className="card-title h6 text-muted">
+                          Virtual Fitting Room
+                        </h3>
+                        <p className="small text-muted mb-0">
+                          {resultUrl
+                            ? `Wearing ${product.name}`
+                            : "Upload a full-body photo and click Generate to preview."}
+                        </p>
+                      </div>
+                    </div>
+                  </aside>
+                </React.Fragment>
               );
             })}
           </div>
