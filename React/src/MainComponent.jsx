@@ -168,8 +168,9 @@ function MainComponent() {
               const itemTryOn = tryOnState[product.id] || {};
               const resultUrl = getImageUrl(itemTryOn.resultImagePath); // Image path for the try-on result
 
-              return ( // React.Fragment contains two sibling elements per product: <article> and <aside>. <article> and <aside> become direct children of .boutique-grid.
-                <React.Fragment key={product.id}> 
+              return (
+                // React.Fragment contains two sibling elements per product: <article> and <aside>. <article> and <aside> become direct children of .boutique-grid.
+                <React.Fragment key={product.id}>
                   <article className="card boutique-card">
                     {imageUrl && (
                       <img
@@ -179,7 +180,7 @@ function MainComponent() {
                       />
                     )}
                     <div className="card-body d-flex flex-column justify-content-between">
-                      <div>
+                      <div className="text-center">
                         <h2 className="card-title h5">{product.name}</h2>
                         <p className="card-text fw-semibold mb-3">
                           £{formattedPrice}
@@ -197,7 +198,7 @@ function MainComponent() {
                           className="d-none"
                         />
 
-                        <div className="d-flex flex-wrap gap-2">
+                        <div className="boutique-actions">
                           <button
                             type="button"
                             className="btn btn-outline-secondary btn-sm"
@@ -260,7 +261,7 @@ function MainComponent() {
                       </div>
                     )}
 
-                    <div className="card-body d-flex flex-column justify-content-between">
+                    <div className="card-body d-flex flex-column justify-content-between text-center">
                       <div>
                         <h3 className="card-title h6 text-muted">
                           Virtual Fitting Room

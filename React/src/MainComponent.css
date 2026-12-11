@@ -8,7 +8,8 @@ html {
   max-width: 1280px;
 }
 
-.boutique-grid { /*Places direct grid items horizontally across columns first, only wrapping to a new row once all 4 columns are filled.*/
+.boutique-grid {
+  /*Places direct grid items horizontally across columns first, only wrapping to a new row once all 4 columns are filled.*/
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 
@@ -51,6 +52,20 @@ html {
   text-align: center;
   padding: 1.25rem;
   color: #6c757d;
+}
+
+.boutique-actions {
+  /* Stacks the action buttons vertically and centers them inside the card. */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.boutique-actions > .btn {
+  /* Gives both buttons the same width while keeping their existing colors and shape. */
+  width: 100%;
+  max-width: 15rem;
 }
 
 @media (max-width: 991.98px) {
