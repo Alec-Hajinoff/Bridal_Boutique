@@ -168,8 +168,8 @@ function MainComponent() {
               const itemTryOn = tryOnState[product.id] || {};
               const resultUrl = getImageUrl(itemTryOn.resultImagePath); // Image path for the try-on result
 
-              return (
-                <React.Fragment key={product.id}>
+              return ( // React.Fragment contains two sibling elements per product: <article> and <aside>. <article> and <aside> become direct children of .boutique-grid.
+                <React.Fragment key={product.id}> 
                   <article className="card boutique-card">
                     {imageUrl && (
                       <img

@@ -8,7 +8,7 @@ html {
   max-width: 1280px;
 }
 
-.boutique-grid {
+.boutique-grid { /*Places direct grid items horizontally across columns first, only wrapping to a new row once all 4 columns are filled.*/
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 
